@@ -1,7 +1,7 @@
-import { Network, ACTIVATIONS } from './nn.js?v=202611261914';
-import { makeData, normalFrom, rng } from './data.js?v=202611261914';
-import { BP, bpStep } from './backprop.js?v=202611261914';
-import { colormap, rebuildColormap, ink, paper, paperRGB } from './colors.js?v=202611261914';
+import { Network, ACTIVATIONS } from './nn.js?v=202611301358';
+import { makeData, normalFrom, rng } from './data.js?v=202611301358';
+import { BP, bpStep } from './backprop.js?v=202611301358';
+import { colormap, rebuildColormap, ink, paper, paperRGB } from './colors.js?v=202611301358';
 
 const $ = id => document.getElementById(id);
 const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();

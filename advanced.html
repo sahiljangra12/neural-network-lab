@@ -9,9 +9,9 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202611261914">
-<link rel="stylesheet" href="css/future.css?v=202611261914">
-<script src="js/fx.js?v=202611261914"></script>
+<link rel="stylesheet" href="css/style.css?v=202611301358">
+<link rel="stylesheet" href="css/future.css?v=202611301358">
+<script src="js/fx.js?v=202611301358"></script>
 </head>
 <body>
 <header class="nav"><div class="in">
@@ -40,6 +40,7 @@
   <a href="#attention">6 · Attention</a>
   <a href="#map">From here to modern AI</a>
   <a href="#advquiz">Check yourself</a>
+  <a href="#sources">Sources</a>
   <div class="prog"><i id="prog"></i></div>
 </aside>
 
@@ -207,16 +208,35 @@
   <div id="quizlist"></div>
   <button class="btn" id="quizreset">Reset quiz</button>
 </section>
+<!-- SOURCES -->
+<section class="lesson" id="sources">
+  <div class="num">Credit</div>
+  <h2>Sources</h2>
+  <p>Each module demonstrates a published idea with a small computation written for this site. The original papers are below; full citations are in the <a href="report/neural-network-lab-technical-report.pdf" target="_blank" rel="noopener">technical report</a>.</p>
+  <ol class="refs">
+    <li>Glorot, X. and Bengio, Y. (2010). Understanding the Difficulty of Training Deep Feedforward Neural Networks. <i>AISTATS</i>, 249–256. <i>Xavier initialization (module 2).</i></li>
+    <li>He, K., Zhang, X., Ren, S. and Sun, J. (2015). Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification. <i>ICCV</i>, 1026–1034. <i>He initialization (module 2).</i></li>
+    <li>He, K., Zhang, X., Ren, S. and Sun, J. (2016). Deep Residual Learning for Image Recognition. <i>CVPR</i>, 770–778. <i>Skip connections (module 2).</i></li>
+    <li>Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I. and Salakhutdinov, R. (2014). Dropout: A Simple Way to Prevent Neural Networks from Overfitting. <i>Journal of Machine Learning Research</i> 15, 1929–1958. <i>Module 3.</i></li>
+    <li>LeCun, Y., Bottou, L., Bengio, Y. and Haffner, P. (1998). Gradient-Based Learning Applied to Document Recognition. <i>Proceedings of the IEEE</i> 86(11), 2278–2324. <i>Convolution and pooling (module 4).</i></li>
+    <li>Hochreiter, S. and Schmidhuber, J. (1997). Long Short-Term Memory. <i>Neural Computation</i> 9(8), 1735–1780. <i>Gated memory (module 5).</i></li>
+    <li>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł. and Polosukhin, I. (2017). Attention Is All You Need. <i>Advances in Neural Information Processing Systems 30</i>, 5998–6008. <i>Module 6.</i></li>
+    <li>Wang, Z. J., Turko, R., Shaikh, O., Park, H., Das, N., Hohman, F., Kahng, M. and Chau, D. H. (2020). CNN Explainer: Learning Convolutional Neural Networks with Interactive Visualization. <i>IEEE Transactions on Visualization and Computer Graphics</i>. <i>A fuller interactive treatment of module 4.</i></li>
+    <li>Goodfellow, I., Bengio, Y. and Courville, A. (2016). <i>Deep Learning</i>. MIT Press. <i>Softmax and cross-entropy (module 1) and general reference.</i></li>
+    <li>Smilkov, D., Carter, S., Sculley, D., Viégas, F. B. and Wattenberg, M. (2017). Direct-Manipulation Visualization of Deep Networks. arXiv:1708.03788. <i>Names dropout, convolutional networks and LSTMs as requested extensions of TensorFlow Playground; modules 3 to 5 take those up as separate demonstrations.</i></li>
+  </ol>
+</section>
 </main>
 </div>
 
 <footer class="site"><div class="in">
   <span>Neural Network Lab · built by Sahil · open source on <a href="https://github.com/sahiljangra12/neural-network-lab">GitHub</a></span>
+  <span>After <a href="https://playground.tensorflow.org/" target="_blank" rel="noopener">TensorFlow Playground</a> (Smilkov &amp; Carter, 2016) · <a href="index.html#credits">credits and differences</a></span>
   <span>Inspired by EN.553.413/613 Applied Statistics and Data Analysis, Prof. Suryanarayana Maddu, JHU</span>
   <span><a href="report/neural-network-lab-technical-report.pdf">Technical report (PDF)</a> · <a href="index.html">Back to the console</a></span>
 </div></footer>
 
-<script type="module" src="js/advanced.js?v=202611261914"></script>
+<script type="module" src="js/advanced.js?v=202611301358"></script>
 <script defer src="https://sahiljangra12.github.io/ask/ask.js" data-site="Neural Network Lab" data-claude="on"></script>
 </body>
 </html>

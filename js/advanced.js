@@ -1,6 +1,6 @@
-import { softmax, crossEntropy, softmaxGrad, deepProfile, DropNet, conv2d, relu, maxPool, rnnRun, attention } from './advmath.js?v=202611261914';
-import { makeData } from './data.js?v=202611261914';
-import { colormap, rebuildColormap, ink, paper, shadeRGB } from './colors.js?v=202611261914';
+import { softmax, crossEntropy, softmaxGrad, deepProfile, DropNet, conv2d, relu, maxPool, rnnRun, attention } from './advmath.js?v=202611301358';
+import { makeData } from './data.js?v=202611301358';
+import { colormap, rebuildColormap, ink, paper, shadeRGB } from './colors.js?v=202611301358';
 
 const $ = id => document.getElementById(id);
 const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();

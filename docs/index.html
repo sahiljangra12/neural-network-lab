@@ -9,9 +9,9 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202611261914">
-<link rel="stylesheet" href="css/future.css?v=202611261914">
-<script src="js/fx.js?v=202611261914"></script>
+<link rel="stylesheet" href="css/style.css?v=202611301358">
+<link rel="stylesheet" href="css/future.css?v=202611301358">
+<script src="js/fx.js?v=202611301358"></script>
 </head>
 <body>
 <header class="nav"><div class="in">
@@ -23,6 +23,7 @@
     <a href="advanced.html">Advanced</a>
     <a href="learn.html#quiz" class="opt">Exam</a>
     <a href="#report" class="opt">Report</a>
+    <a href="#credits" class="opt">Credits</a>
   </nav>
   <div class="sp"></div>
   <span class="status"><i></i>SYSTEM ONLINE</span>
@@ -117,6 +118,7 @@
     <div class="kicker">Neural training console</div>
     <h1>Train a neural network, and watch it learn</h1>
     <p>Choose the data, design the architecture, launch training. Each circle is a neuron showing what it has learned. On every map <span style="color:var(--neg)">red</span> is one class and <span class="posname">white</span> the other. Each line is a weight: <span class="posname">white</span> for positive, <span style="color:var(--neg)">red</span> for negative.</p>
+    <p class="herocredit">Built in the tradition of <a href="https://playground.tensorflow.org/" target="_blank" rel="noopener">TensorFlow Playground</a> by Daniel Smilkov and Shan Carter. <a href="#credits">What is borrowed and what is new →</a></p>
   </div>
   <div class="steps3">
     <a href="learn.html"><b>01 Academy</b>Neurons, loss, backprop</a>
@@ -141,12 +143,12 @@
 
 <section class="section" id="report">
   <h2>Technical report</h2>
-  <p class="lead">A 19-page technical report covering the learning engine's equations, how the site is built, and a reproducible evaluation: a gradient check, benchmarks of every mission, model-capacity, overfitting and learning-rate experiments. Every number in it is produced by a script that runs this site's own code, and complete training runs are independently reproduced in JAX/Optax to machine precision (largest difference 7×10⁻¹⁵); with no hidden layer the network converges to the exact logistic-regression MLE and least-squares solution.</p>
+  <p class="lead">A 21-page technical report covering the learning engine's equations, how the site is built, its relationship to TensorFlow Playground, and a reproducible evaluation: a gradient check, benchmarks of every mission, model-capacity, overfitting and learning-rate experiments. Every number in it is produced by a script that runs this site's own code, and complete training runs are independently reproduced in JAX/Optax to machine precision (largest difference 7×10⁻¹⁵); with no hidden layer the network converges to the exact logistic-regression MLE and least-squares solution.</p>
   <div class="reportbox">
     <div class="rmeta">
       <div class="rtitle">Neural Network Lab: an open, browser-based training console and interactive curriculum for seeing how neural networks learn</div>
       <div class="rauth">Sahil · Whiting School of Engineering, Johns Hopkins University · November 2026</div>
-      <div class="rfacts"><span>19 pages</span><span>11 tables</span><span>6 figures</span><span>31 references</span></div>
+      <div class="rfacts"><span>21 pages</span><span>12 tables</span><span>6 figures</span><span>35 references</span></div>
     </div>
     <div class="ractions">
       <a class="btn pri" href="report/neural-network-lab-technical-report.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
@@ -156,12 +158,59 @@
   <div class="cite"><span>Cite as</span>Sahil (2026). <i>Neural Network Lab: an open, browser-based training console and interactive curriculum for seeing how neural networks learn.</i> Technical report, Johns Hopkins University. https://sahiljangra12.github.io/neural-network-lab/</div>
 </section>
 
-<section class="section" id="inspiration">
-  <h2>Inspiration</h2>
+<section class="section" id="credits">
+  <span id="inspiration"></span>
+  <h2>Credits, and how this differs</h2>
+  <p class="lead">Neural Network Lab stands on <a href="https://playground.tensorflow.org/" target="_blank" rel="noopener">TensorFlow Playground</a>. This section says exactly what the site owes to it, what is different, and who else deserves credit.</p>
+
+  <div class="inspo">
+    <div class="ilabel">Primary acknowledgement · TensorFlow Playground</div>
+    <p>The Console on this page follows the design of <a href="https://playground.tensorflow.org/" target="_blank" rel="noopener"><b>TensorFlow Playground</b></a>, created by <b>Daniel Smilkov</b> and <b>Shan Carter</b> at Google in 2016 and described in Smilkov, Carter, Sculley, Viégas and Wattenberg, <a href="https://arxiv.org/abs/1708.03788" target="_blank" rel="noopener"><i>Direct-Manipulation Visualization of Deep Networks</i></a> (2017). It is <a href="https://github.com/tensorflow/playground" target="_blank" rel="noopener">open source</a> under the Apache License 2.0. Its authors in turn credit Andrej Karpathy's ConvNetJS demos and Chris Olah's essays on neural networks.</p>
+    <p><b>What this site takes from it.</b> The idea of training a small network in the browser by direct manipulation, and these design choices:</p>
+    <ul class="took">
+      <li>the left-to-right layout of data, input features, hidden layers and output, with a small map inside every neuron showing what it computes over the input plane;</li>
+      <li>weights drawn as lines whose width shows size and whose colour shows sign, and clicking a weight to edit it;</li>
+      <li>the seven input features (X₁, X₂, X₁², X₂², X₁X₂, sin X₁, sin X₂) and six of the eight data sets (circle, exclusive-or, Gaussian, spiral, plane, multi-Gaussian);</li>
+      <li>the controls for noise, train/test ratio, batch size, learning rate, activation and L1/L2 regularisation, the limit of six hidden layers of eight neurons, and the "show test data" and "discretize output" switches;</li>
+      <li>play, step and reset, a chart of training and test loss, and saving the whole configuration in the page address so it can be shared.</li>
+    </ul>
+    <p class="sub">No TensorFlow Playground source code is used here: the learning engine, data generators and interface were written separately for this project. Neural Network Lab is an independent student project. It is not affiliated with or endorsed by Google or the TensorFlow team. If you have not used the original, <a href="https://playground.tensorflow.org/" target="_blank" rel="noopener">try it first</a>.</p>
+  </div>
+
+  <h3 class="credh">How Neural Network Lab differs</h3>
+  <div class="cmpwrap"><table class="cmp">
+    <thead><tr><th></th><th>TensorFlow Playground</th><th>Neural Network Lab</th></tr></thead>
+    <tbody>
+    <tr><td>Aim</td><td>Open-ended experimentation: change a setting and build intuition.</td><td>The same kind of console, plus teaching built around it: explanations, missions, lessons and a link to a statistics course.</td></tr>
+    <tr><td>Classification output and loss</td><td>tanh output trained with squared error.</td><td>Sigmoid output trained with log loss, so the output neuron is exactly logistic regression and training is maximum likelihood.</td></tr>
+    <tr><td>Optimizers</td><td>Mini-batch gradient descent.</td><td>Adds Momentum and Adam.</td></tr>
+    <tr><td>Activations</td><td>ReLU, tanh, sigmoid, linear.</td><td>Adds Leaky ReLU.</td></tr>
+    <tr><td>Data sets</td><td>Four for classification, two for regression.</td><td>The same six, plus two moons and checkerboard.</td></tr>
+    <tr><td>Feedback while training</td><td>Loss curves and maps, which the user interprets.</td><td>A diagnostics panel that names the problem in words (overfitting, dead ReLUs, divergence, an all-linear network, slow learning) and suggests a fix, plus accuracy and a speed control.</td></tr>
+    <tr><td>Guided tasks</td><td>None built in (Google's Machine Learning Crash Course sets exercises on it).</td><td>Eleven missions, each loading a setup with a question to answer.</td></tr>
+    <tr><td>Lessons</td><td>A short explanatory article under the tool.</td><td>The Academy: seven interactive lessons, including one training update worked number by number, a glossary and a true/false quiz.</td></tr>
+    <tr><td>Beyond the small network</td><td>Not covered. Its authors list dropout, convolutional networks and LSTMs as common requests.</td><td>An Advanced section with six separate modules: softmax, deep networks and skip connections, dropout, convolution, recurrent memory and attention.</td></tr>
+    <tr><td>Written evidence</td><td>A short paper on the design.</td><td>A technical report with a gradient check, complete training runs reproduced in JAX/Optax, and scripts that regenerate every number.</td></tr>
+    <tr><td>Look</td><td>Orange and blue on a light page.</td><td>Red with black or white only, dark and light themes, sized to fit one screen.</td></tr>
+    <tr><td>Code</td><td>TypeScript with D3.</td><td>Plain JavaScript with no libraries, written separately.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub credsub">The TensorFlow Playground column describes the public site and its source code as of November 2026.</p>
+
   <div class="inspo">
     <div class="ilabel">Academic origin</div>
-    <p>This project was inspired by <b>EN.553.413/613 Applied Statistics and Data Analysis (ASDA)</b>, taught by <b>Prof. Suryanarayana Maddu</b> in the Department of Applied Mathematics and Statistics at Johns Hopkins University (Fall 2026). The course's treatment of maximum likelihood, logistic regression, ridge and lasso regularisation, the bias–variance trade-off and model selection shaped the Academy's lessons and the training missions. Here a sigmoid neuron <i>is</i> logistic regression, log loss <i>is</i> a negative log-likelihood, and weight decay <i>is</i> ridge.</p>
-    <p class="sub">The interactive format was also inspired by TensorFlow Playground. All code on this site is written from scratch.</p>
+    <p>This project was inspired by <b>EN.553.413/613 Applied Statistics and Data Analysis (ASDA)</b>, taught by <b>Prof. Suryanarayana Maddu</b> in the Department of Applied Mathematics and Statistics at Johns Hopkins University (Fall 2026), where TensorFlow Playground was shown in class. The course's treatment of maximum likelihood, logistic regression, ridge and lasso regularisation, the bias–variance trade-off and model selection shaped the Academy's lessons and the training missions. Here a sigmoid neuron <i>is</i> logistic regression, log loss <i>is</i> a negative log-likelihood, and weight decay <i>is</i> ridge.</p>
+  </div>
+
+  <div class="inspo">
+    <div class="ilabel">Other credits</div>
+    <ul class="took">
+      <li><b>Methods.</b> Every algorithm on the site comes from published work, cited in the <a href="report/neural-network-lab-technical-report.pdf" target="_blank" rel="noopener">technical report</a> and listed under Sources on the <a href="learn.html#sources">Academy</a> and <a href="advanced.html#sources">Advanced</a> pages.</li>
+      <li><b>Related interactive tools.</b> <a href="https://cs.stanford.edu/people/karpathy/convnetjs/" target="_blank" rel="noopener">ConvNetJS</a> by Andrej Karpathy, <a href="https://colah.github.io/" target="_blank" rel="noopener">Chris Olah's essays</a>, and <a href="https://poloclub.github.io/cnn-explainer/" target="_blank" rel="noopener">CNN Explainer</a> by Wang et al. (2020).</li>
+      <li><b>Verification software.</b> JAX and Optax (independent re-implementation), scikit-learn and NumPy (closed-form checks), Matplotlib (report figures).</li>
+      <li><b>Random numbers.</b> The seeded generator is Mulberry32 by Tommy Ettinger, released to the public domain.</li>
+      <li><b>Typefaces.</b> Chakra Petch (Cadson Demak), Space Grotesk (Florian Karsten) and JetBrains Mono (JetBrains), all under the SIL Open Font License.</li>
+    </ul>
   </div>
 </section>
 
@@ -186,6 +235,7 @@
 
 <footer class="site"><div class="in">
   <span>Neural Network Lab · built by Sahil · open source on <a href="https://github.com/sahiljangra12/neural-network-lab">GitHub</a></span>
+  <span>After <a href="https://playground.tensorflow.org/" target="_blank" rel="noopener">TensorFlow Playground</a> (Smilkov &amp; Carter, 2016) · <a href="#credits">credits and differences</a></span>
   <span>Inspired by EN.553.413/613 Applied Statistics and Data Analysis · Prof. Suryanarayana Maddu · JHU</span>
   <span><a href="report/neural-network-lab-technical-report.pdf">Technical report (PDF)</a></span>
 </div></footer>
@@ -194,7 +244,7 @@
 <div class="tooltip" id="tip"></div>
 <div class="wedit" id="wedit"><div style="margin-bottom:6px;color:var(--mut)" id="weditlbl">Weight</div><input id="weditin" type="number" step="0.1"> <button class="btn sm" id="weditok">Set</button></div>
 
-<script type="module" src="js/playground.js?v=202611261914"></script>
+<script type="module" src="js/playground.js?v=202611301358"></script>
 <script defer src="https://sahiljangra12.github.io/ask/ask.js" data-site="Neural Network Lab" data-claude="on"></script>
 </body>
 </html>

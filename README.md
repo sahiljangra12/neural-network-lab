@@ -4,6 +4,8 @@
 
 A mission-control-style training console for neural networks. Design a network, launch training, and watch every neuron learn in real time. It includes guided missions and an academy of interactive lessons.
 
+> **Credit.** The Console follows the design of [TensorFlow Playground](https://playground.tensorflow.org/) by Daniel Smilkov and Shan Carter (Google, 2016; [paper](https://arxiv.org/abs/1708.03788), [source](https://github.com/tensorflow/playground), Apache License 2.0). See [Credits and how this differs](#credits-and-how-this-differs). This is an independent student project, not affiliated with or endorsed by Google or the TensorFlow team.
+
 **Look and feel:** a futuristic console, dark by default with a light-mode switch in the top bar (the choice is remembered). Grid background with a drifting node network, panels with red corner brackets, condensed uppercase headings, and red as the only accent. Animated (signal pulses, scanner sweep, scroll reveals) and switched off automatically for reduced-motion settings.
 
 ## Console (`index.html`)
@@ -39,7 +41,7 @@ Six interactive modules on the ideas behind modern deep networks, each computed 
 The maths is in `js/advmath.js` and is verified by `node tools/check_advanced.mjs` (finite-difference gradient checks and direct recomputation).
 
 ## Technical report
-**[Read the technical report (PDF)](report/neural-network-lab-technical-report.pdf)**: 19 pages covering the engine's equations, the system design and a reproducible evaluation: an independent re-implementation in JAX/Optax that reproduces 18 complete training runs to machine precision, agreement with the closed-form logistic-regression MLE (scikit-learn) and least-squares solution, a gradient check, mission benchmarks, model capacity, overfitting with L2 and a learning-rate sweep. Every number, table and figure is generated from the site's own code:
+**[Read the technical report (PDF)](report/neural-network-lab-technical-report.pdf)**: 21 pages covering the engine's equations, the system design and a reproducible evaluation: an independent re-implementation in JAX/Optax that reproduces 18 complete training runs to machine precision, agreement with the closed-form logistic-regression MLE (scikit-learn) and least-squares solution, a gradient check, mission benchmarks, model capacity, overfitting with L2 and a learning-rate sweep. Every number, table and figure is generated from the site's own code:
 
 ```bash
 node tools/benchmark.mjs      # runs the experiments, writes paper/results.json, stats.tex and tables
@@ -49,10 +51,49 @@ python3 tools/figures.py      # draws the figures
 cd paper && latexmk -pdf neural_network_lab.tex
 ```
 
-## Inspiration
+## Credits and how this differs
+
+### TensorFlow Playground
+The Console follows the design of [TensorFlow Playground](https://playground.tensorflow.org/), created by **Daniel Smilkov** and **Shan Carter** at Google in 2016, described in Smilkov, Carter, Sculley, Viégas and Wattenberg, [*Direct-Manipulation Visualization of Deep Networks*](https://arxiv.org/abs/1708.03788) (2017), and [open source](https://github.com/tensorflow/playground) under the Apache License 2.0. Its authors in turn credit Andrej Karpathy's ConvNetJS and Chris Olah's essays.
+
+**Taken from it:** the idea of training a small network in the browser by direct manipulation, and these design choices:
+- the layout of data, features, hidden layers and output, with a map inside every neuron of what it computes;
+- weights drawn as lines (width for size, colour for sign) that can be clicked and edited;
+- the seven input features and six of the eight data sets (circle, exclusive-or, Gaussian, spiral, plane, multi-Gaussian);
+- the controls for noise, train/test ratio, batch size, learning rate, activation and L1/L2, the limit of six hidden layers of eight neurons, and the "show test data" and "discretize output" switches;
+- play, step and reset, the train/test loss chart, and saving the configuration in the URL.
+
+**No TensorFlow Playground source code is used.** The engine, data generators and interface were written separately for this project.
+
+**How Neural Network Lab differs:**
+
+| | TensorFlow Playground | Neural Network Lab |
+|---|---|---|
+| Aim | Open-ended experimentation | The same kind of console, plus teaching built around it |
+| Classification output and loss | tanh output, squared error | Sigmoid output, log loss: the output neuron is exactly logistic regression |
+| Optimizers | Mini-batch gradient descent | Adds Momentum and Adam |
+| Activations | ReLU, tanh, sigmoid, linear | Adds Leaky ReLU |
+| Data sets | Four classification, two regression | The same six, plus two moons and checkerboard |
+| Feedback while training | Loss curves and maps | A diagnostics panel that names the problem in words and suggests a fix; accuracy; speed control |
+| Guided tasks | None built in | Eleven missions |
+| Lessons | A short article under the tool | Seven interactive lessons, glossary and quiz |
+| Beyond the small network | Not covered (its authors list dropout, convolutional networks and LSTMs as common requests) | Six Advanced modules: softmax, deep networks and skip connections, dropout, convolution, recurrent memory, attention |
+| Written evidence | A short design paper | A technical report with a gradient check, a JAX/Optax replay and reproducible scripts |
+| Look | Orange and blue, light | Red with black or white, dark and light themes, one screen |
+| Code | TypeScript with D3 | Plain JavaScript, no libraries, written separately |
+
+The TensorFlow Playground column describes the public site and its source code as of November 2026.
+
+### Course
 This project was inspired by **EN.553.413/613 Applied Statistics and Data Analysis (ASDA)**, taught by **Prof. Suryanarayana Maddu**, Department of Applied Mathematics and Statistics, Johns Hopkins University (Fall 2026). The course's treatment of likelihood, logistic regression, ridge and lasso regularisation, the bias–variance trade-off and model selection shaped the Academy's lessons and the missions.
+
+### Other credits
+- **Methods:** every algorithm comes from published work, cited in the technical report (35 references) and listed under Sources on the Academy and Advanced pages.
+- **Related interactive tools:** [ConvNetJS](https://cs.stanford.edu/people/karpathy/convnetjs/) (Andrej Karpathy), [Chris Olah's essays](https://colah.github.io/), [CNN Explainer](https://poloclub.github.io/cnn-explainer/) (Wang et al., 2020).
+- **Verification software:** JAX, Optax, scikit-learn, NumPy, Matplotlib.
+- **Random numbers:** Mulberry32 by Tommy Ettinger (public domain).
+- **Typefaces:** Chakra Petch, Space Grotesk and JetBrains Mono (SIL Open Font License).
 
 ## Tech
 Plain HTML, CSS and ES modules with no build step and no dependencies. The network (`js/nn.js`) is a small, hand-written MLP with backpropagation, momentum, Adam and L1/L2. It is hosted on GitHub Pages.
 
-Inspired by [TensorFlow Playground](https://playground.tensorflow.org). All code here is written from scratch.
