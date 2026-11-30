@@ -86,3 +86,16 @@
     })();
   });
 })();
+
+// Back-to-top button (all pages).
+(() => {
+  const make = () => {
+    const b = document.createElement('button');
+    b.id = 'totop'; b.type = 'button'; b.setAttribute('aria-label', 'Back to top'); b.title = 'Back to top'; b.textContent = '↑';
+    document.body.appendChild(b);
+    b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    const f = () => b.classList.toggle('show', window.scrollY > 700);
+    window.addEventListener('scroll', f, { passive: true }); f();
+  };
+  if (document.body) make(); else document.addEventListener('DOMContentLoaded', make);
+})();
